@@ -1,0 +1,162 @@
+.payment-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.payment-card {
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.order-summary {
+  background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+  border-radius: 15px;
+  padding: 25px;
+  border: 1px solid #dee2e6;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.detail-label {
+  font-weight: 500;
+  color: #666;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-name {
+  font-weight: 500;
+}
+
+.item-quantity {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.item-price {
+  font-weight: bold;
+  color: #1976d2;
+}
+
+.payment-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.payment-summary {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+}
+
+.amount-display {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, #1976d2, #42a5f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.payment-method-card {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.payment-method-card:hover {
+  border-color: #1976d2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(25, 118, 210, 0.15);
+}
+
+.selected-method {
+  border-color: #1976d2 !important;
+  background-color: rgba(25, 118, 210, 0.05);
+}
+
+.payment-btn {
+  border-radius: 50px;
+  font-weight: 600;
+  text-transform: none;
+}
+
+.total-amount-card {
+  border-radius: 15px;
+}
+
+.receipt-preview {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.receipt-details {
+  font-size: 0.9rem;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.items-table-header {
+  background-color: #f5f5f5;
+  border-radius: 4px;
+  margin-bottom: 2px;
+}
+
+.item-row {
+  border-bottom: 1px dotted #ddd;
+  margin-bottom: 2px;
+}
+
+.item-name {
+  font-size: 0.85rem;
+  word-wrap: break-word;
+  font-weight: 500;
+}
+
+.item-quantity {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.item-price {
+  font-weight: bold;
+  color: #1976d2;
+}
+
+@media (max-width: 768px) {
+  .payment-container {
+    padding: 10px;
+  }
+  
+  .order-summary {
+    padding: 15px;
+    margin-bottom: 20px;
+  }
+  
+  .amount-display {
+    font-size: 2rem;
+  }
+}

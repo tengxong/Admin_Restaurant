@@ -1,0 +1,170 @@
+* {
+  font-family: 'Noto Sans Lao', sans-serif;
+}
+
+/* Enhanced Active Menu Shadow Styles */
+.active-menu-shadow {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(25, 118, 210, 0.05) 100%) !important;
+  border-radius: 8px !important;
+  margin: 4px 8px !important;
+  box-shadow: 
+    0 4px 12px rgba(255, 255, 255, 0.3),
+    0 2px 6px rgba(10, 0, 70, 0.295),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  border-left: 4px solid #ffd413 !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  transform: translateX(4px) !important;
+}
+
+.active-menu-shadow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.705) 0%, transparent 50%);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.active-submenu-shadow {
+  position: relative;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(25, 118, 210, 0.04) 100%) !important;
+  border-radius: 6px !important;
+  margin: 2px 12px 2px 16px !important;
+  box-shadow: 
+    0 3px 8px rgba(255, 255, 255, 0.25),
+    0 1px 4px rgba(0, 0, 0, 0.288),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26) !important;
+  border-left: 3px solid #ffd413 !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+  transform: translateX(2px) !important;
+}
+
+.active-submenu-shadow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+/* Hover effects for menu items */
+.main-menu-item:hover:not(.active-menu-shadow) {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-radius: 8px !important;
+  margin: 4px 8px !important;
+  box-shadow: 
+    0 2px 8px rgba(255, 255, 255, 0.15),
+    0 1px 4px rgba(255, 255, 255, 0.1) !important;
+  transform: translateX(2px) !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.submenu-item:hover:not(.active-submenu-shadow) {
+  background: rgba(255, 255, 255, 0.04) !important;
+  border-radius: 6px !important;
+  margin: 2px 12px 2px 16px !important;
+  box-shadow: 
+    0 2px 6px rgba(0, 0, 0, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.08) !important;
+  transform: translateX(1px) !important;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+/* Pulsing animation for active items with counts */
+.active-menu-shadow .v-chip,
+.active-submenu-shadow .v-chip {
+  animation: pulse-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pulse-glow {
+  from {
+    box-shadow: 0 0 5px rgba(244, 67, 54, 0.5);
+  }
+  to {
+    box-shadow: 0 0 10px rgba(244, 67, 54, 0.8), 0 0 15px rgba(244, 67, 54, 0.4);
+  }
+}
+
+/* Enhanced glow effect for icons in active items */
+.active-menu-shadow .v-icon,
+.active-submenu-shadow .v-icon {
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
+  transition: filter 0.3s ease !important;
+}
+
+/* Smooth transitions for all menu items */
+.v-list-item {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.v-list-item .v-icon {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+/* Custom styles for role indicators */
+.admin-only-item {
+  position: relative;
+}
+
+.admin-only-item::after {
+  content: '🛡️';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  font-size: 12px;
+}
+
+.access-denied-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Role-based styling */
+.admin-menu-item {
+  border-left: 3px solid #4caf50;
+}
+
+.employee-menu-item {
+  border-left: 3px solid #2196f3;
+}
+
+/* style for vuetify  */
+.v-application--is-ltr
+  .v-list-group--no-action
+  > .v-list-group__items
+  > .v-list-item {
+  padding-left: 35px;
+}
+
+/* Mini variant adjustments */
+.v-navigation-drawer--mini-variant .active-menu-shadow,
+.v-navigation-drawer--mini-variant .active-submenu-shadow {
+  margin: 4px !important;
+  border-radius: 50% !important;
+  transform: scale(1.1) !important;
+}
+
+/* Dark theme enhancements */
+.theme--dark .active-menu-shadow {
+  background: linear-gradient(135deg, rgba(25, 118, 210, 0.2) 0%, rgba(25, 118, 210, 0.08) 100%) !important;
+}
+
+.theme--dark .active-submenu-shadow {
+  background: linear-gradient(135deg, rgba(25, 118, 210, 0.15) 0%, rgba(25, 118, 210, 0.06) 100%) !important;
+}
